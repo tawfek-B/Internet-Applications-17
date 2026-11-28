@@ -65,7 +65,7 @@ class OrderController extends Controller
             $request->input('items'),
         );
 
-        OrderCreated::dispatch($order);
+        OrderCreated::dispatch($order->fresh());
 
         return ApiResponse::success(
             ['order' => OrderResource::make($order)],
@@ -95,7 +95,7 @@ class OrderController extends Controller
             'message' => "Order #{$order->id} status changed to {$status}.",
         ]);
 
-        OrderStatusChanged::dispatch($order);
+        OrderStatusChanged::dispatch($order->fresh());
 
         return response()->json([
             'success' => true,

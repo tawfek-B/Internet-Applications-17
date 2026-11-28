@@ -3,6 +3,7 @@
 namespace App\Services\Orders;
 
 use App\Enums\OrderStatus;
+use App\Jobs\SendOrderConfirmationEmail;
 use App\Models\CartItem;
 use App\Models\Notification;
 use App\Models\Order;
@@ -59,6 +60,8 @@ class SimpleCheckoutService
                 'title' => 'Order placed',
                 'message' => "Your order #{$order->id} was created successfully. Total: {$total}",
             ]);
+
+            SendOrderConfirmationEmail::dispatch($order->fresh())->afterCommit();
 
             return $order->load('orderItems');
         });

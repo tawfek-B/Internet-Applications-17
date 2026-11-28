@@ -92,6 +92,7 @@ return [
             ],
             'queue' => env('RABBITMQ_QUEUE', 'default'),
             'worker' => env('RABBITMQ_WORKER', 'default'),
+            'after_commit' => true,
         ],
 
         'deferred' => [

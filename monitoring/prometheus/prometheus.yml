@@ -1,0 +1,23 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # Each Laravel instance is scraped directly (not through nginx), so every
+  # series carries instance="laravelN:80" and a stopped instance shows up=0.
+  - job_name: laravel
+    metrics_path: /internal/metrics
+    static_configs:
+      - targets: ['laravel1:80', 'laravel2:80', 'laravel3:80']
+
+  # RabbitMQ built-in plugin: queue depth, consumers, etc.
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

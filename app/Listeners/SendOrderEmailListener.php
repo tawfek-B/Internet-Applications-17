@@ -9,6 +9,6 @@ class SendOrderEmailListener
 {
     public function handle(OrderCreated $event): void
     {
-        SendOrderConfirmationEmail::dispatch($event->order);
+        SendOrderConfirmationEmail::dispatch($event->order->fresh())->afterCommit();
     }
 }

@@ -13,7 +13,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Throwable;
 use App\Events\OrderCreated;
-use Illuminate\Support\Facades\Log;
 
 class CreateOrderService
 {
@@ -66,9 +65,7 @@ class CreateOrderService
                     'message' => "Your order #{$order->id} was created successfully. Total: {$total}",
                 ]);
 
-                \Log::info('Dispatching OrderCreated', ['order' => $normalized, 'user_id' => $user->id, 'order_id' => $order->id]);
-
-                OrderCreated::dispatch($order);
+                OrderCreated::dispatch($order->fresh());
 
                 return $order->load('orderItems.product');
             });
@@ -77,6 +74,16 @@ class CreateOrderService
 
             throw $exception;
         }
+    }
+
+    public function createPseudo(User $user): Order
+    {
+        $product = Product::query()->inRandomOrder()->firstOrFail();
+        $items = [
+            ['product_id' => $product->id, 'quantity' => 1],
+        ];
+
+        return $this->create($user, $items);
     }
 
     /**

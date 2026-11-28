@@ -43,6 +43,7 @@ class AuthController extends Controller
             ], 401);
         }
 
+
         /** @var User $user */
         $user = auth('api')->user();
 

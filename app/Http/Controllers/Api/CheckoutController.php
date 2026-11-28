@@ -53,6 +53,29 @@ class CheckoutController extends Controller
         ], 201);
     }
 
+    public function storePseudo(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        //this method is used to create an order regardless of the cart items, for testing purposes
+        try {
+            $order = $this->createOrderService->createPseudo($user);
+        } catch (InventoryException $exception) {
+            return response()->json([
+                'success' => false,
+                'message' => $exception->getMessage(),
+            ], $exception->httpStatus);
+        }
+
+        $user->cart()->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Pseudo order placed successfully',
+            'order' => ContractResponse::checkoutOrder($order),
+        ], 201);
+    }
+
     public function storeSimple(Request $request): JsonResponse
     {
         $user = $request->user();

@@ -53,6 +53,8 @@ Route::prefix('v1')->group(function (): void {
         Route::post('checkout', [CheckoutController::class, 'store']);
         Route::post('checkout2', [CheckoutController::class, 'storeSimple']);
 
+        Route::post('pseudo-checkout', [CheckoutController::class, 'storePseudo']);
+
         Route::get('orders', [OrderController::class, 'index']);
         Route::post('orders', [OrderController::class, 'store']);
         Route::get('orders/{orderId}', [OrderController::class, 'show'])
