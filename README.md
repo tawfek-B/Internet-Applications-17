@@ -1,4 +1,4 @@
-# Internet Applications Project - Backend
+# Internet Applications Project - Backend side
 
 Laravel REST API (`/api/v1`) with JWT auth, four modules (Users, Products, Orders, Notifications), Docker/Sail, and a Node.js gRPC inventory microservice.
 
